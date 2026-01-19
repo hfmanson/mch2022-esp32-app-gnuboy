@@ -37,6 +37,8 @@
 #include "menu.h"
 #include "graphics_wrapper.h"
 
+#include "hidserial.h"
+
 #define SD_BASE_PATH "/sd"
 #define GAMEBOY_WIDTH (160)
 #define GAMEBOY_HEIGHT (144)
@@ -1174,6 +1176,8 @@ void app_main(void) {
     nvs_get_str_fixed(nvs_handle_gnuboy, "rom", rom_filename, sizeof(rom_filename) - 1, NULL);
 
     printf("ROM filename: '%s'\n", rom_filename);
+
+    hid_uart_init();
 
     if (rom_filename[0] != '\0') {
         load_rom(false, false);
